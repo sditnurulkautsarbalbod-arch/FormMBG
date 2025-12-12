@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Formulir Data Penerima MBG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Loading Spinner Animation */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #ffffff;
+            width: 20px;
+            height: 20px;
+            -webkit-animation: spin 1s linear infinite; /* Safari */
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Smooth inputs for mobile */
+        input, textarea {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col items-center py-6 px-4 sm:py-10">
+
+    <!-- Header Section -->
+    <div class="text-center mb-6 sm:mb-8 max-w-2xl w-full">
+        <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-teal-100 text-teal-600 mb-3 sm:mb-4 shadow-sm">
+            <i class="fas fa-utensils text-xl sm:text-2xl"></i>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-800">Data Penerima MBG</h1>
+        <p class="text-slate-500 mt-2 text-sm sm:text-base">Makan Bergizi Gratis - Mohon isi data peserta didik dengan lengkap.</p>
+    </div>
+
+    <!-- Caching Indicator -->
+    <div id="draftNotice" class="w-full max-w-2xl mb-2 text-xs text-teal-600 flex justify-end items-center opacity-0 transition-opacity duration-500">
+        <i class="fas fa-save mr-1"></i> Draf tersimpan otomatis
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="bg-white w-full max-w-2xl rounded-xl shadow-lg border border-slate-100 overflow-hidden">
+        <div class="bg-teal-600 h-2 w-full"></div>
+        
+        <form id="mbgForm" class="p-5 sm:p-8 space-y-5 sm:space-y-6">
+            
+            <!-- Student Info Section -->
+            <div class="space-y-4">
+                <h3 class="text-base sm:text-lg font-semibold text-slate-700 border-b pb-2 flex items-center">
+                    <i class="fas fa-user-graduate text-teal-500 mr-2"></i> Identitas Peserta Didik
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Nama -->
+                    <div class="col-span-2 md:col-span-1">
+                        <label for="Nama" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" name="Nama" id="Nama" required 
+                            class="w-full px-4 py-3 sm:py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition placeholder-slate-400 text-slate-800"
+                            placeholder="Contoh: Muh. Azril Alfariq">
+                    </div>
+
+                    <!-- Kelas -->
+                    <div class="col-span-2 md:col-span-1">
+                        <label for="Kelas" class="block text-sm font-medium text-slate-700 mb-1">Kelas <span class="text-red-500">*</span></label>
+                        <input type="text" name="Kelas" id="Kelas" required
+                            class="w-full px-4 py-3 sm:py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition placeholder-slate-400 text-slate-800"
+                            placeholder="Contoh: 2A">
+                    </div>
+                </div>
+
+                <!-- Nama Ortu -->
+                <div>
+                    <label for="Ortu" class="block text-sm font-medium text-slate-700 mb-1">Nama Orang Tua / Wali <span class="text-red-500">*</span></label>
+                    <input type="text" name="Ortu" id="Ortu" required
+                        class="w-full px-4 py-3 sm:py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition placeholder-slate-400 text-slate-800"
+                        placeholder="Nama Ayah/Ibu/Wali">
+                </div>
+
+                <!-- Alamat -->
+                <div>
+                    <label for="Alamat" class="block text-sm font-medium text-slate-700 mb-1">Alamat Lengkap <span class="text-red-500">*</span></label>
+                    <textarea name="Alamat" id="Alamat" rows="3" required
+                        class="w-full px-4 py-3 sm:py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition placeholder-slate-400 text-slate-800"
+                        placeholder="Nama Jalan, RT/RW, Desa/Kelurahan"></textarea>
+                </div>
+            </div>
+
+            <!-- Physical Data Section -->
+            <div class="space-y-4 pt-2">
+                <h3 class="text-base sm:text-lg font-semibold text-slate-700 border-b pb-2 flex items-center">
+                    <i class="fas fa-heartbeat text-teal-500 mr-2"></i> Data Fisik & Kesehatan
+                </h3>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Tinggi -->
+                    <div>
+                        <label for="Tinggi" class="block text-sm font-medium text-slate-700 mb-1">Tinggi (cm) <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <input type="number" name="Tinggi" id="Tinggi" required min="50" step="0.1" inputmode="decimal"
+                                class="w-full pl-4 pr-10 py-3 sm:py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition text-slate-800"
+                                placeholder="0">
+                            <span class="absolute right-3 top-3 sm:top-2 text-slate-400 text-sm">cm</span>
+                        </div>
+                    </div>
+
+                    <!-- Berat -->
+                    <div>
+                        <label for="Berat" class="block text-sm font-medium text-slate-700 mb-1">Berat (Kg) <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <input type="number" name="Berat" id="Berat" required min="10" step="0.1" inputmode="decimal"
+                                class="w-full pl-4 pr-10 py-3 sm:py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition text-slate-800"
+                                placeholder="0">
+                            <span class="absolute right-3 top-3 sm:top-2 text-slate-400 text-sm">kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alergi -->
+                <div class="bg-orange-50 p-4 rounded-lg border border-orange-100">
+                    <label for="Alergi" class="block text-sm font-bold text-slate-800 mb-1">
+                        Riwayat Alergi Makanan <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" name="Alergi" id="Alergi" required
+                        class="w-full px-4 py-3 sm:py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition mb-2 bg-white"
+                        placeholder="Tulis 'TIDAK ADA' jika tidak memiliki alergi">
+                    
+                    <!-- Catatan Kaki Alergi -->
+                    <div class="flex items-start gap-2 text-xs text-slate-600 bg-white p-2 rounded border border-orange-100 shadow-sm">
+                        <i class="fas fa-info-circle text-orange-400 mt-0.5 flex-shrink-0"></i>
+                        <p class="leading-relaxed">
+                            <strong>Catatan:</strong> Alergi makanan adalah jenis makanan atau minuman yang ananda 
+                            <span class="underline decoration-orange-300 decoration-2">tidak bisa konsumsi</span> 
+                            karena bisa menimbulkan reaksi alergi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-4">
+                <button type="submit" id="btnSubmit" class="w-full bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-semibold py-3.5 sm:py-3 px-6 rounded-lg shadow-md transition duration-200 flex justify-center items-center gap-2 text-base sm:text-lg">
+                    <span>Kirim Data</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <footer class="mt-8 text-center text-slate-400 text-sm mb-4">
+        &copy; 2025 Program Makan Bergizi Gratis (MBG)
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden backdrop-blur-sm p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-sm w-full text-center transform transition-all scale-100">
+            <div class="text-5xl mb-4 text-yellow-500 flex justify-center">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-slate-800">Konfirmasi Pengiriman</h3>
+            <p class="text-slate-600 mb-6 text-sm">Apakah Anda yakin data yang diisi sudah benar? Data akan disimpan ke sistem.</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 py-3 px-4 rounded-lg font-medium transition bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200">Periksa Lagi</button>
+                <button onclick="processSubmission()" class="flex-1 py-3 px-4 rounded-lg font-medium transition bg-teal-600 text-white hover:bg-teal-700 shadow-md">Ya, Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Alert Modal (Hidden by default) -->
+    <div id="alertModal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden backdrop-blur-sm p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-sm w-full text-center transform transition-all scale-100 animate-fade-in-up">
+            <div id="alertIcon" class="text-5xl mb-4 flex justify-center"></div>
+            <h3 id="alertTitle" class="text-xl font-bold mb-2 text-slate-800"></h3>
+            <p id="alertMessage" class="text-slate-600 mb-6 text-sm"></p>
+            <button onclick="closeModal()" class="w-full py-3 px-4 rounded-lg font-medium transition active:scale-95 touch-manipulation" id="alertBtn"></button>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIC PENANGANAN FORM & CACHING ---
+        const form = document.forms['mbgForm'];
+        const btnSubmit = document.getElementById('btnSubmit');
+        const draftNotice = document.getElementById('draftNotice');
+        const originalBtnContent = btnSubmit.innerHTML;
+        
+        // PENTING: Ganti string kosong di bawah ini dengan URL Google Apps Script Anda
+        const scriptURL = "https://script.google.com/macros/s/AKfycbyQn6AFpOVds97rtvcyiFNhUGR-28F4HS6m86g7ySfXXkLMQ-amG0-qslP7cuCTkX-S/exec";
+
+        // --- 2. CACHING / AUTO-SAVE LOGIC ---
+        
+        // Load saved draft on startup
+        function loadDraft() {
+            let hasDraft = false;
+            Array.from(form.elements).forEach(element => {
+                if (element.name) {
+                    const savedValue = localStorage.getItem('mbg_draft_' + element.name);
+                    if (savedValue) {
+                        element.value = savedValue;
+                        hasDraft = true;
+                    }
+                }
+            });
+            if(hasDraft) showDraftNotice();
+        }
+
+        // Save draft on input
+        form.addEventListener('input', (e) => {
+            if (e.target.name) {
+                localStorage.setItem('mbg_draft_' + e.target.name, e.target.value);
+                showDraftNotice();
+            }
+        });
+
+        function showDraftNotice() {
+            draftNotice.classList.remove('opacity-0');
+            // Hide notice after 2 seconds
+            setTimeout(() => {
+                draftNotice.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        function clearDraft() {
+            Array.from(form.elements).forEach(element => {
+                if (element.name) {
+                    localStorage.removeItem('mbg_draft_' + element.name);
+                }
+            });
+        }
+
+        // Initialize Draft loading
+        loadDraft();
+
+
+        // --- 3. SUBMIT LOGIC (UPDATED WITH CONFIRMATION) ---
+        
+        // Listener tombol submit form utama
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // Validasi URL Script
+            if (!scriptURL) {
+                showAlert('error', 'URL API Belum Dipasang', 'Mohon edit file HTML ini dan masukkan URL Google Apps Script pada variabel const scriptURL.', 'Mengerti');
+                return;
+            }
+
+            // Tampilkan Modal Konfirmasi
+            document.getElementById('confirmModal').classList.remove('hidden');
+        });
+
+        // Fungsi Menutup Modal Konfirmasi
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        // Fungsi Memproses Pengiriman (Dipanggil jika user klik "Ya, Kirim")
+        function processSubmission() {
+            // Tutup modal konfirmasi
+            closeConfirmModal();
+
+            // UI Loading State
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = `<div class="loader"></div> <span class="ml-2">Mengirim...</span>`;
+            btnSubmit.classList.add('opacity-75', 'cursor-not-allowed');
+
+            const formData = new FormData(form);
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    // Reset UI
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerHTML = originalBtnContent;
+                    btnSubmit.classList.remove('opacity-75', 'cursor-not-allowed');
+                    
+                    // Sukses
+                    showAlert('success', 'Data Berhasil Terkirim!', 'Terima kasih, data penerima MBG telah tersimpan di sistem.', 'Tutup');
+                    form.reset();
+                    clearDraft(); // Hapus draft
+                })
+                .catch(error => {
+                    // Reset UI
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerHTML = originalBtnContent;
+                    btnSubmit.classList.remove('opacity-75', 'cursor-not-allowed');
+                    
+                    console.error('Error!', error.message);
+                    showAlert('error', 'Gagal Mengirim', 'Terjadi kesalahan jaringan atau URL API tidak valid. Silakan coba lagi.', 'Tutup');
+                });
+        }
+
+        // --- 4. MODAL ALERT UTILS ---
+        const modal = document.getElementById('alertModal');
+        const alertIcon = document.getElementById('alertIcon');
+        const alertTitle = document.getElementById('alertTitle');
+        const alertMessage = document.getElementById('alertMessage');
+        const alertBtn = document.getElementById('alertBtn');
+
+        function showAlert(type, title, message, btnText) {
+            modal.classList.remove('hidden');
+            alertTitle.innerText = title;
+            alertMessage.innerText = message;
+            alertBtn.innerText = btnText;
+
+            if (type === 'success') {
+                alertIcon.innerHTML = '<i class="fas fa-check-circle text-teal-500"></i>';
+                alertBtn.className = 'w-full py-3 px-4 rounded-lg font-medium transition bg-teal-100 text-teal-700 hover:bg-teal-200 active:bg-teal-300';
+            } else {
+                alertIcon.innerHTML = '<i class="fas fa-times-circle text-red-500"></i>';
+                alertBtn.className = 'w-full py-3 px-4 rounded-lg font-medium transition bg-red-100 text-red-700 hover:bg-red-200 active:bg-red-300';
+            }
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        // Close alert modal on click outside (but not confirm modal, to prevent accidental dismiss)
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>

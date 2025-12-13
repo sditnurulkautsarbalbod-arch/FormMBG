@@ -87,6 +87,19 @@
                         placeholder="Nama Ayah/Ibu/Wali">
                 </div>
 
+                <!-- Whatsapp (NEW FIELD) -->
+                <div>
+                    <label for="Whatsapp" class="block text-sm font-medium text-slate-700 mb-1">Nomor Whatsapp <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-slate-400">
+                           <i class="fab fa-whatsapp text-lg text-green-500"></i>
+                        </div>
+                        <input type="tel" name="Whatsapp" id="Whatsapp" required inputmode="numeric"
+                            class="w-full pl-11 pr-4 py-3 sm:py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition placeholder-slate-400 text-slate-800"
+                            placeholder="Contoh: 081234567890">
+                    </div>
+                </div>
+
                 <!-- Alamat -->
                 <div>
                     <label for="Alamat" class="block text-sm font-medium text-slate-700 mb-1">Alamat Lengkap <span class="text-red-500">*</span></label>
@@ -194,7 +207,7 @@
         const originalBtnContent = btnSubmit.innerHTML;
         
         // PENTING: Ganti string kosong di bawah ini dengan URL Google Apps Script Anda
-        const scriptURL = "https://script.google.com/macros/s/AKfycbyQn6AFpOVds97rtvcyiFNhUGR-28F4HS6m86g7ySfXXkLMQ-amG0-qslP7cuCTkX-S/exec";
+        const scriptURL = "https://script.google.com/macros/s/AKfycbwvp2uLezwZE43u9Qg5evecCVf98B3gv1TtMPdG-8pduHET1mAnA7oZmO9DPZh0y2c/exec";
 
         // --- 2. CACHING / AUTO-SAVE LOGIC ---
         
@@ -273,6 +286,13 @@
             btnSubmit.classList.add('opacity-75', 'cursor-not-allowed');
 
             const formData = new FormData(form);
+
+            // --- MODIFIKASI: Format Nomor WA ---
+            // Ambil nomor WA dari form, lalu tambahkan kutip satu (') di depannya
+            const wa = formData.get('Whatsapp');
+            if (wa) {
+                formData.set('Whatsapp', "'" + wa);
+            }
 
             fetch(scriptURL, { method: 'POST', body: formData })
                 .then(response => {
